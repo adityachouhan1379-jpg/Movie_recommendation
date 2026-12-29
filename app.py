@@ -4,27 +4,22 @@ import pickle
 
 # Load saved movie data
 movies = pickle.load(open('movies.pkl', 'rb'))
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+
+top10 = pickle.load(open('top10.pkl', 'rb'))
 
 # Recommendation function
 def recommend(movie):
 
     movie_index = movies[movies['title'] == movie].index[0]
 
-    distances = similarity[movie_index]
-
-    movies_list = sorted(
-        list(enumerate(distances)),
-        reverse=True,
-        key=lambda x: x[1]
-    )[1:6]
-
     recommended_movies = []
 
-    for i in movies_list:
-        recommended_movies.append(movies.iloc[i[0]].title)
+    for i in top10[movie_index][:5]:
+        recommended_movies.append(movies.iloc[i].title)
 
     return recommended_movies
+
+    
 
 
 # Streamlit application
